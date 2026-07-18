@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Briefing Estratégico — NORTE</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        norte: {
+                            dark: '#0A0A0A',
+                            card: '#121212',
+                            cardHover: '#1A1A1A',
+                            gold: '#FACC15',
+                            goldHover: '#CA8A04',
+                            muted: '#9CA3AF',
+                            white: '#FFFFFF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+        }
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(250, 204, 21, 0.15);
+        }
+        .glow-gold-hover:hover {
+            box-shadow: 0 0 35px rgba(250, 204, 21, 0.25);
+            border-color: rgba(250, 204, 21, 0.4);
+        }
+    </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="border-b border-white/5 bg-norte-card/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-7 h-7 text-norte-gold" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M25 30 L40 15 L40 45 Z" fill="currentColor"/>
+                    <path d="M75 30 L60 15 L60 45 Z" fill="currentColor"/>
+                    <path d="M42 15 V45 M42 15 L58 45 M58 15 V45" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display font-black text-sm tracking-widest text-white">NORTE • BRIEFING</span>
+            </div>
+            <div class="text-xs text-norte-muted uppercase tracking-wider font-semibold">
+                Diagnóstico de Posicionamento
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-6 py-12 flex items-center justify-center">
+        
+        <!-- 1. ACTIVE FORM CARD (Visible by Default) -->
+        <div id="form-card" class="w-full bg-norte-card rounded-2xl border border-white/5 p-8 sm:p-10 glow-gold">
+            <!-- Step Progress Indicator -->
+            <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-6">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-display font-black text-white">Diagnóstico Comercial</h1>
+                    <p class="text-xs sm:text-sm text-norte-muted">Defina o rumo estratégico do seu projeto</p>
+                </div>
+                <div class="text-right">
+                    <span id="step-indicator" class="text-sm font-display font-bold text-norte-gold">Passo 1 de 3</span>
+                    <div class="w-24 h-1.5 bg-norte-dark rounded-full mt-2 overflow-hidden">
+                        <div id="step-progress" class="h-full bg-norte-gold transition-all duration-300" style="width: 33.3%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORM ROOT -->
+            <form id="briefing-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                
+                <!-- STEP 1: Basic Information -->
+                <div id="step-1" class="space-y-6">
+                    <div class="border-l-2 border-norte-gold pl-4 mb-4">
+                        <h2 class="text-lg font-bold font-display">Quem é a sua Empresa?</h2>
+                        <p class="text-xs text-norte-muted">Precisamos entender quem está do outro lado</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">Nome da Empresa *</label>
+                            <input type="text" id="empresa" required placeholder="Ex: Vértice Calçados" class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">Nome do Contato & Cargo *</label>
+                            <input type="text" id="contato" required placeholder="Ex: Carlos (Diretor)" class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">WhatsApp de Contato *</label>
+                            <input type="tel" id="whatsapp" required placeholder="Ex: (55) 99999-9999" class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">Segmento de Atuação *</label>
+                            <input type="text" id="segmento" required placeholder="Ex: Loja Física, Consultório, E-commerce" class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Symptoms & Pain Points -->
+                <div id="step-2" class="space-y-6 hidden">
+                    <div class="border-l-2 border-norte-gold pl-4 mb-4">
+                        <h2 class="text-lg font-bold font-display">Identificação de Sintomas</h2>
+                        <p class="text-xs text-norte-muted">Qual é o maior obstáculo que trava o seu negócio hoje?</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-3">Qual dos sintomas você mais sente hoje? *</label>
+                        <div class="space-y-3">
+                            <label class="flex items-start gap-3 p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors">
+                                <input type="radio" name="sintoma" value="Baixo Engajamento" required class="mt-1 text-norte-gold focus:ring-0">
+                                <div>
+                                    <strong class="text-sm block text-white">Baixo engajamento e vendas</strong>
+                                    <span class="text-xs text-norte-muted">Postamos muito, mas não vemos retorno em número de clientes ou relevância.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors">
+                                <input type="radio" name="sintoma" value="Falta de Planejamento" class="mt-1 text-norte-gold focus:ring-0">
+                                <div>
+                                    <strong class="text-sm block text-white">Falta de planejamento e constância</strong>
+                                    <span class="text-xs text-norte-muted">Criamos posts em cima da hora, sem estratégia de comunicação clara.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors">
+                                <input type="radio" name="sintoma" value="Comunicação Incompatível" class="mt-1 text-norte-gold focus:ring-0">
+                                <div>
+                                    <strong class="text-sm block text-white">Comunicação Visual Amadora</strong>
+                                    <span class="text-xs text-norte-muted">Nosso serviço é ótimo no mundo real, mas o visual do digital não acompanha.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">Como vocês atraem clientes hoje? (Conte brevemente) *</label>
+                        <textarea id="metodo_atual" required rows="3" placeholder="Ex: Indicação boca a boca, postagens esporádicas no Instagram, panfletos..." class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Goals & Budget -->
+                <div id="step-3" class="space-y-6 hidden">
+                    <div class="border-l-2 border-norte-gold pl-4 mb-4">
+                        <h2 class="text-lg font-bold font-display">Visão de Futuro & Investimento</h2>
+                        <p class="text-xs text-norte-muted">Qual é o seu objetivo de crescimento?</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-2">Onde sua empresa gostaria de chegar nos próximos 6 meses? *</label>
+                        <input type="text" id="meta" required placeholder="Ex: Dobrar o faturamento, ser líder regional, expandir a marca..." class="w-full px-4 py-3 bg-norte-dark rounded-lg border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-norte-gold transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-norte-muted mb-3">Qual a verba mensal média disponível para investir em soluções de crescimento? *</label>
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <label class="p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors flex items-center justify-between">
+                                <span class="text-sm">R$ 500 a R$ 1.500</span>
+                                <input type="radio" name="verba" value="500-1500" required class="text-norte-gold">
+                            </label>
+                            <label class="p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors flex items-center justify-between">
+                                <span class="text-sm">R$ 1.500 a R$ 3.000</span>
+                                <input type="radio" name="verba" value="1500-3000" class="text-norte-gold">
+                            </label>
+                            <label class="p-4 bg-norte-dark rounded-xl border border-white/10 cursor-pointer hover:border-norte-gold/40 transition-colors flex items-center justify-between">
+                                <span class="text-sm">Acima de R$ 3.000</span>
+                                <input type="radio" name="verba" value="3000+" class="text-norte-gold">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION BUTTONS -->
+                <div class="flex justify-between items-center pt-6 border-t border-white/5">
+                    <button type="button" id="prev-btn" onclick="goToPrevStep()" class="px-5 py-3 bg-transparent hover:bg-white/5 rounded-lg text-sm font-semibold text-norte-muted hover:text-white transition-colors invisible">
+                        Voltar
+                    </button>
+                    
+                    <button type="button" id="next-btn" onclick="goToNextStep()" class="px-6 py-3 bg-norte-gold hover:bg-norte-goldHover text-norte-dark font-bold rounded-lg text-sm transition-all duration-300 shadow-md">
+                        Avançar
+                    </button>
+
+                    <button type="submit" id="submit-btn" class="px-6 py-3 bg-norte-gold hover:bg-norte-goldHover text-norte-dark font-bold rounded-lg text-sm transition-all duration-300 shadow-md hidden flex items-center gap-2">
+                        Gerar Link <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. SUCCESS SCREEN (Hidden by default, shown after form submission) -->
+        <div id="success-card" class="w-full max-w-xl bg-norte-card rounded-2xl border border-white/5 p-8 text-center glow-gold hidden">
+            <div class="w-16 h-16 bg-norte-gold/10 text-norte-gold rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+            </div>
+            
+            <h2 class="font-display font-black text-2xl mb-2">Respostas Processadas!</h2>
+            <p class="text-sm text-norte-muted mb-8 leading-relaxed">
+                Nós compactamos todas as suas respostas dentro de um link único e seguro. Agora basta copiá-lo e enviar no WhatsApp do responsável técnico.
+            </p>
+
+            <div class="p-4 bg-norte-dark rounded-xl border border-white/5 mb-6 flex items-center justify-between gap-3">
+                <input type="text" id="share-link-input" readonly class="bg-transparent text-xs text-norte-muted focus:outline-none w-full border-none select-all truncate">
+                <button onclick="copyGeneratedLink()" class="px-4 py-2.5 bg-norte-gold hover:bg-norte-goldHover text-norte-dark font-bold text-xs rounded-lg transition-colors shrink-0 flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar Link
+                </button>
+            </div>
+
+            <!-- Custom Success Message Box -->
+            <div id="copy-toast" class="p-3 bg-green-500/10 border border-green-500/20 text-green-400 rounded-lg text-xs font-semibold mb-6 hidden">
+                Link copiado com sucesso para a área de transferência!
+            </div>
+
+            <div class="pt-6 border-t border-white/5">
+                <p class="text-xs text-norte-muted">
+                    Após copiar o link, envie-o diretamente para o seu contato da NORTE.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3. VIEWER / DASHBOARD CARD (Visible when ?resp= is present in URL) -->
+        <div id="viewer-card" class="w-full bg-norte-card rounded-2xl border border-white/5 p-8 sm:p-10 glow-gold hidden">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 border-b border-white/5 pb-6">
+                <div>
+                    <span class="text-xs font-bold text-norte-gold uppercase tracking-widest block mb-1">Painel Analítico</span>
+                    <h2 class="text-2xl font-display font-black text-white">Diagnóstico Recebido</h2>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="javascript:window.print()" class="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> Imprimir
+                    </a>
+                    <a href="?" class="px-4 py-2 bg-norte-gold hover:bg-norte-goldHover text-norte-dark rounded-lg text-xs font-bold transition-all flex items-center gap-1.5">
+                        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Novo Briefing
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Left Sidebar Info -->
+                <div class="space-y-6 md:border-r md:border-white/5 md:pr-8">
+                    <div>
+                        <span class="text-[10px] text-norte-muted uppercase tracking-wider font-bold block mb-1">Empresa</span>
+                        <h3 id="view-empresa" class="text-lg font-bold font-display text-white">Carregando...</h3>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-norte-muted uppercase tracking-wider font-bold block mb-1">Contato Responsável</span>
+                        <p id="view-contato" class="text-sm font-medium text-white">Carregando...</p>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-norte-muted uppercase tracking-wider font-bold block mb-1">WhatsApp de Contato</span>
+                        <a id="view-whatsapp-link" href="#" target="_blank" class="text-sm font-semibold text-norte-gold hover:underline flex items-center gap-1.5">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span id="view-whatsapp">Carregando...</span>
+                        </a>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-norte-muted uppercase tracking-wider font-bold block mb-1">Segmento</span>
+                        <p id="view-segmento" class="text-sm font-medium text-white">Carregando...</p>
+                    </div>
+                </div>
+
+                <!-- Right Diagnostic Answers -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="p-5 bg-norte-dark rounded-xl border border-white/5">
+                        <div class="flex items-center gap-2 text-red-400 mb-2">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                            <span class="text-xs font-bold uppercase tracking-wider">Sintoma Crítico Identificado</span>
+                        </div>
+                        <p id="view-sintoma" class="text-base font-semibold text-white">Carregando...</p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-norte-muted uppercase tracking-wider mb-2">Como Atrai Clientes Hoje</h4>
+                        <div class="p-4 bg-norte-dark/40 rounded-lg border border-white/5">
+                            <p id="view-metodo" class="text-sm text-norte-muted leading-relaxed">Carregando...</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-xs font-bold text-norte-muted uppercase tracking-wider mb-2">Meta de Crescimento (Próximos 6 Meses)</h4>
+                        <div class="p-4 bg-norte-dark/40 rounded-lg border border-white/5">
+                            <p id="view-meta" class="text-sm text-norte-muted leading-relaxed">Carregando...</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-brand-gray bg-norte-gold/5 border border-norte-gold/10 rounded-xl flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-norte-gold uppercase tracking-wider font-black block">Budget Planejado</span>
+                            <span class="text-xs text-norte-muted">Disponível para investimento em marketing</span>
+                        </div>
+                        <span id="view-verba" class="text-sm font-display font-black text-norte-gold bg-norte-dark px-4 py-2 rounded-lg border border-white/5">
+                            Carregando...
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/5 py-6 bg-norte-card">
+        <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-norte-muted">
+            <p>&copy; 2026 NORTE. Todos os direitos reservados.</p>
+            <p class="text-[10px] uppercase tracking-wider text-norte-gold">Tecnologia, Direção e Resultados</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CONTROLLER -->
+    <script>
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        // Base64 UTF-8 Robust Encoder / Decoder (Prevents crashing on special characters like Portuguese accents)
+        function encodeData(obj) {
+            const str = JSON.stringify(obj);
+            return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+                return String.fromCharCode('0x' + p1);
+            }));
+        }
+
+        function decodeData(str) {
+            return JSON.parse(decodeURIComponent(atob(str).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join('')));
+        }
+
+        // Check URL on startup
+        window.onload = function() {
+            lucide.createIcons();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const encodedResponse = urlParams.get('resp');
+
+            if (encodedResponse) {
+                // Show Viewer Mode
+                document.getElementById('form-card').classList.add('hidden');
+                document.getElementById('viewer-card').classList.remove('hidden');
+                renderViewerData(encodedResponse);
+            } else {
+                // Show Form Mode (Default)
+                updateStepUI();
+            }
+        }
+
+        // Stepper Navigation
+        function updateStepUI() {
+            // Hide all steps
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            // Show current step
+            document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+            // Update header indicators
+            document.getElementById('step-indicator').innerText = `Passo ${currentStep} de ${totalSteps}`;
+            const percent = (currentStep / totalSteps) * 100;
+            document.getElementById('step-progress').style.width = `${percent}%`;
+
+            // Back button visibility
+            const prevBtn = document.getElementById('prev-btn');
+            if (currentStep === 1) {
+                prevBtn.classList.add('invisible');
+            } else {
+                prevBtn.classList.remove('invisible');
+            }
+
+            // Next/Submit visibility
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function goToNextStep() {
+            // Basic validation for current step fields
+            if (currentStep === 1) {
+                const empresa = document.getElementById('empresa').value;
+                const contato = document.getElementById('contato').value;
+                const whatsapp = document.getElementById('whatsapp').value;
+                const segmento = document.getElementById('segmento').value;
+                if (!empresa || !contato || !whatsapp || !segmento) {
+                    showValidationNotice();
+                    return;
+                }
+            } else if (currentStep === 2) {
+                const sintomaSelected = document.querySelector('input[name="sintoma"]:checked');
+                const metodo = document.getElementById('metodo_atual').value;
+                if (!sintomaSelected || !metodo) {
+                    showValidationNotice();
+                    return;
+                }
+            }
+
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateStepUI();
+            }
+        }
+
+        function goToPrevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepUI();
+            }
+        }
+
+        function showValidationNotice() {
+            // Temporary focus visual prompt instead of annoying browser alerts
+            const formCard = document.getElementById('form-card');
+            formCard.classList.add('border-red-500/30');
+            setTimeout(() => {
+                formCard.classList.remove('border-red-500/30');
+            }, 1000);
+        }
+
+        // Submit Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Gather inputs
+            const formData = {
+                empresa: document.getElementById('empresa').value,
+                contato: document.getElementById('contato').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                segmento: document.getElementById('segmento').value,
+                sintoma: document.querySelector('input[name="sintoma"]:checked').value,
+                metodo: document.getElementById('metodo_atual').value,
+                meta: document.getElementById('meta').value,
+                verba: document.querySelector('input[name="verba"]:checked').value
+            };
+
+            // Compile into compressed Base64 string
+            const compressed = encodeData(formData);
+
+            // Build Sharing Link
+            const origin = window.location.origin + window.location.pathname;
+            const fullShareLink = `${origin}?resp=${compressed}`;
+
+            // Update Success Panel Input
+            document.getElementById('share-link-input').value = fullShareLink;
+
+            // Transition Panels
+            document.getElementById('form-card').classList.add('hidden');
+            document.getElementById('success-card').classList.remove('hidden');
+        }
+
+        // Clipboard Copy Helper
+        function copyGeneratedLink() {
+            const copyText = document.getElementById('share-link-input');
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); // For mobile devices
+
+            // Safe iframe-friendly copying fallback
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 4000);
+            } catch (err) {
+                console.error('Falha ao copiar link', err);
+            }
+        }
+
+        // Read & Display Encoded Data in Viewer mode
+        function renderViewerData(base64Str) {
+            try {
+                const data = decodeData(base64Str);
+
+                // Populate elements
+                document.getElementById('view-empresa').innerText = data.empresa || 'Não informado';
+                document.getElementById('view-contato').innerText = data.contato || 'Não informado';
+                document.getElementById('view-whatsapp').innerText = data.whatsapp || 'Não informado';
+                document.getElementById('view-segmento').innerText = data.segmento || 'Não informado';
+                document.getElementById('view-sintoma').innerText = data.sintoma || 'Não informado';
+                document.getElementById('view-metodo').innerText = data.metodo || 'Não informado';
+                document.getElementById('view-meta').innerText = data.meta || 'Não informado';
+
+                // Format Investment Output
+                let verbaLabel = 'R$ 500 a R$ 1.500';
+                if (data.verba === '1500-3000') verbaLabel = 'R$ 1.500 a R$ 3.000';
+                if (data.verba === '3000+') verbaLabel = 'Acima de R$ 3.000';
+                document.getElementById('view-verba').innerText = verbaLabel;
+
+                // Setup dynamic WhatsApp link
+                const cleanPhone = data.whatsapp.replace(/\D/g, '');
+                const waUrl = `https://wa.me/${cleanPhone}?text=Olá%20${encodeURIComponent(data.contato)},%20recebi%20seu%20briefing%20estratégico%20da%20empresa%20${encodeURIComponent(data.empresa)}!%20Vamos%20conversar?`;
+                document.getElementById('view-whatsapp-link').href = waUrl;
+
+            } catch (e) {
+                console.error("Erro ao decodificar dados do link de respostas:", e);
+                // In case of error, restore clean state
+                document.getElementById('view-empresa').innerText = 'Dados Inválidos';
+            }
+        }
+    </script>
+</body>
+</html>
